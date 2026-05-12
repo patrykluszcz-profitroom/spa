@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Spa Systems — Competitive Intelligence | Profitroom</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@font-face{font-family:'Biennale';font-weight:700;font-style:normal;src:url('fonts/biennale-bold.otf') format('opentype')}
+@font-face{font-family:'Biennale';font-weight:600;font-style:normal;src:url('fonts/biennale-semibold.otf') format('opentype')}
+@font-face{font-family:'Biennale';font-weight:500;font-style:normal;src:url('fonts/biennale-medium.otf') format('opentype')}
+@font-face{font-family:'Biennale';font-weight:400;font-style:normal;src:url('fonts/biennale-regular.otf') format('opentype')}
+@font-face{font-family:'Fudge Sauce';font-weight:400;font-style:normal;src:url('fonts/fudge_sauce.otf') format('opentype')}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --royal:#000066;--cobalt:#0033CC;--sky:#00CCFF;
+  --surface:#F6F7FA;--white:#FFFFFF;--ink:#0A0A1A;--muted:#5A5A7A;
+  --shadow-royal:rgba(0,0,102,0.14);--shadow-soft:rgba(0,0,102,0.08);
+  --trybe:#000066;--premier:#0033CC;--b4t:#E05A00;--agilysys:#7B2FBE;
+  --trybe-light:rgba(0,0,102,0.10);--premier-light:rgba(0,51,204,0.10);
+  --b4t-light:rgba(224,90,0,0.10);--agilysys-light:rgba(123,47,190,0.10);
+}
+html{font-size:16px}
+body{font-family:'Biennale',system-ui,sans-serif;background:var(--surface);color:var(--ink);line-height:1.55}
+
+/* ── HERO ───────────────────────────────────── */
+.hero{background:var(--royal);position:relative;overflow:hidden;padding:52px 48px 88px}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:80px;
+  background:var(--surface);clip-path:polygon(0 100%,100% 100%,100% 10%,0 60%)}
+.hero-eyebrow{font-family:'Biennale',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
+.hero-title{font-family:'Biennale',sans-serif;font-weight:700;font-size:clamp(2rem,4vw,2.8rem);
+  line-height:1.1;color:var(--white)}
+.hero-title .accent{font-family:'Fudge Sauce',cursive;font-size:1.39em;line-height:.9;
+  color:var(--sky);display:inline-block;transform:translateY(.06em)}
+.hero-sub{margin-top:16px;font-weight:400;font-size:.95rem;color:rgba(246,247,250,.72);max-width:600px}
+.hero-mark{position:absolute;right:-32px;top:-32px;width:260px;height:260px;opacity:.06}
+
+/* ── LAYOUT ───────────────────────────────────── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:48px 0 24px}
+.section-title{font-weight:700;font-size:1.25rem;color:var(--royal);margin-bottom:6px}
+.section-subtitle{font-weight:400;font-size:.9rem;color:var(--muted);margin-bottom:28px}
+
+/* ── SCORE CARDS ───────────────────────────────────── */
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.score-card{background:var(--white);border-radius:12px;padding:24px 20px;
+  box-shadow:0 2px 12px var(--shadow-soft);position:relative;overflow:hidden}
+.score-card .sc-bar{position:absolute;top:0;left:0;height:4px;width:100%}
+.score-card.trybe .sc-bar{background:var(--trybe)}
+.score-card.premier .sc-bar{background:var(--premier)}
+.score-card.b4t .sc-bar{background:var(--b4t)}
+.score-card.agilysys .sc-bar{background:var(--agilysys)}
+.sc-vendor{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.score-card.trybe .sc-vendor{color:var(--trybe)}
+.score-card.premier .sc-vendor{color:var(--premier)}
+.score-card.b4t .sc-vendor{color:var(--b4t)}
+.score-card.agilysys .sc-vendor{color:var(--agilysys)}
+.sc-score{font-weight:700;font-size:2.2rem;line-height:1;color:var(--ink)}
+.sc-max{font-size:.8rem;color:var(--muted);font-weight:400}
+.sc-rank{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:600;
+  padding:3px 10px;border-radius:20px}
+.score-card.trybe .sc-rank{background:var(--trybe-light);color:var(--trybe)}
+.score-card.premier .sc-rank{background:var(--premier-light);color:var(--premier)}
+.score-card.b4t .sc-rank{background:var(--b4t-light);color:var(--b4t)}
+.score-card.agilysys .sc-rank{background:var(--agilysys-light);color:var(--agilysys)}
+.sc-tagline{margin-top:12px;font-size:.83rem;color:var(--muted);line-height:1.4}
+
+/* ── CHARTS ───────────────────────────────────── */
+.chart-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.chart-box{background:var(--white);border-radius:12px;padding:28px;
+  box-shadow:0 2px 12px var(--shadow-soft)}
+.chart-title{font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:4px}
+.chart-note{font-size:.78rem;color:var(--muted);margin-bottom:20px}
+.chart-wrap{position:relative;height:260px}
+.chart-wrap-tall{position:relative;height:320px}
+
+/* ── INSIGHT BOX ───────────────────────────────────── */
+.insight{background:var(--royal);color:var(--white);border-radius:12px;padding:28px 32px;margin-bottom:24px}
+.insight-label{font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:8px}
+.insight-text{font-size:.95rem;line-height:1.65;color:rgba(246,247,250,.88)}
+.insight-text strong{color:var(--white)}
+
+/* ── GAP TABLE ───────────────────────────────────── */
+.gap-section{margin-bottom:32px}
+.gap-section-title{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--surface)}
+.gap-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;
+  overflow:hidden;box-shadow:0 2px 12px var(--shadow-soft)}
+.gap-table th{background:var(--royal);color:var(--white);font-weight:600;font-size:.8rem;
+  padding:11px 14px;text-align:left;letter-spacing:.04em}
+.gap-table th.vendor{text-align:center;width:80px}
+.gap-table td{padding:10px 14px;font-size:.83rem;border-bottom:1px solid var(--surface);vertical-align:middle}
+.gap-table tr:last-child td{border-bottom:none}
+.gap-table tr:hover td{background:rgba(0,0,102,0.03)}
+.gap-table .req-id{font-weight:700;color:var(--muted);font-size:.75rem;white-space:nowrap}
+.gap-table .req-name{font-weight:600;color:var(--ink)}
+.gap-table .req-priority{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:20px}
+.priority-must{background:rgba(0,0,102,0.1);color:var(--royal)}
+.priority-should{background:rgba(0,204,255,0.12);color:#006680}
+.priority-could{background:rgba(90,90,122,0.1);color:var(--muted)}
+.gap-table td.vendor-cell{text-align:center;padding:10px 8px}
+.badge-yes{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;background:#12B76A;color:white;font-size:.7rem;font-weight:700}
+.badge-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;background:#F04438;color:white;font-size:.7rem;font-weight:700}
+.badge-partial{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;background:#F79009;color:white;font-size:.7rem;font-weight:700}
+
+/* ── FILTER TABS ───────────────────────────────────── */
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{font-family:'Biennale',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.06em;padding:7px 16px;border-radius:20px;border:2px solid transparent;
+  cursor:pointer;transition:all .18s;background:var(--white);color:var(--muted);
+  box-shadow:0 1px 4px var(--shadow-soft)}
+.filter-btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.filter-btn.active{background:var(--royal);color:var(--white);border-color:var(--royal)}
+
+/* ── IT REQUIREMENTS ───────────────────────────────────── */
+.it-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;
+  overflow:hidden;box-shadow:0 2px 12px var(--shadow-soft)}
+.it-table th{background:var(--cobalt);color:var(--white);font-weight:600;font-size:.8rem;
+  padding:11px 14px;text-align:left}
+.it-table td{padding:10px 14px;font-size:.83rem;border-bottom:1px solid var(--surface)}
+.it-table tr:last-child td{border-bottom:none}
+.it-table tr:hover td{background:rgba(0,0,102,0.03)}
+.it-tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.it-must{background:rgba(0,0,102,0.1);color:var(--royal)}
+.it-should{background:rgba(0,204,255,0.12);color:#006680}
+.it-function{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.it-app{background:#EEF2FF;color:#3730A3}
+.it-payment{background:#FEF3C7;color:#92400E}
+.it-finance{background:#D1FAE5;color:#065F46}
+
+/* ── PROSPECT TABLE ───────────────────────────────────── */
+.prospect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prospect-card{background:var(--white);border-radius:12px;padding:20px;
+  box-shadow:0 2px 12px var(--shadow-soft)}
+.prospect-card-header{font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--surface)}
+.trybe-header{color:var(--trybe)}
+.b4t-header{color:var(--b4t)}
+.agilysys-header{color:var(--agilysys)}
+.hotel-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--surface)}
+.hotel-row:last-child{border-bottom:none}
+.hotel-name{font-weight:600;font-size:.83rem;color:var(--ink)}
+.hotel-note{font-size:.75rem;color:var(--muted);margin-top:2px}
+
+/* ── LEGEND ───────────────────────────────────── */
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+
+/* ── FOOTER ───────────────────────────────────── */
+.footer{background:var(--royal);padding:36px 48px;margin-top:64px;position:relative;overflow:hidden}
+.footer-mark{position:absolute;right:-20px;bottom:-20px;width:180px;height:180px;opacity:.06}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-logo img{height:28px;opacity:.9}
+.footer-meta{font-size:.8rem;color:rgba(246,247,250,.55);text-align:right}
+.footer-meta strong{color:rgba(246,247,250,.85);display:block;font-size:.85rem;margin-bottom:2px}
+
+@media(max-width:900px){
+  .score-grid{grid-template-columns:repeat(2,1fr)}
+  .chart-pair{grid-template-columns:1fr}
+  .prospect-grid{grid-template-columns:1fr}
+  .hero{padding:40px 24px 88px}
+  .container{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <svg class="hero-mark" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 0L200 57.5V172.5L100 230L0 172.5V57.5L100 0Z" fill="white"/>
+  </svg>
+  <div class="container">
+    <div class="hero-eyebrow">Profitroom · UK Market Intelligence · May 2026</div>
+    <h1 class="hero-title">UK spa systems —<br><span class="accent">competitive</span> intelligence</h1>
+    <p class="hero-sub">Head-to-head RFP analysis across 146 requirements: Trybe, Premier, Book4Time and Agilysys scored against the Grove/LFH Spa RFP specification.</p>
+  </div>
+</header>
+
+<!-- ── OVERALL SCORES ── -->
+<main>
+<div class="container">
+  <div class="section">
+    <div class="section-title">Overall RFP scores</div>
+    <div class="section-subtitle">Weighted scoring: Must = 10 pts · Should = 5 pts · Could = 3 pts · 146 requirements across 6 sections</div>
+
+    <div class="score-grid">
+      <div class="score-card trybe">
+        <div class="sc-bar"></div>
+        <div class="sc-vendor">Trybe</div>
+        <div class="sc-score">1,529 <span class="sc-max">pts</span></div>
+        <div><span class="sc-rank">2nd place</span></div>
+        <div class="sc-tagline">Strong on Booking &amp; POS. Significant CRM and analytics gaps — most bridgeable via Ireckonu integration.</div>
+      </div>
+      <div class="score-card premier">
+        <div class="sc-bar"></div>
+        <div class="sc-vendor">Premier (EMS)</div>
+        <div class="sc-score">1,500 <span class="sc-max">pts</span></div>
+        <div><span class="sc-rank">4th place</span></div>
+        <div class="sc-tagline">Weakest overall. Notable gaps in payment processing, app integration, and automated comms. Roadmap-dependent.</div>
+      </div>
+      <div class="score-card b4t">
+        <div class="sc-bar"></div>
+        <div class="sc-vendor">Book4Time</div>
+        <div class="sc-score">1,521 <span class="sc-max">pts</span></div>
+        <div><span class="sc-rank">3rd place</span></div>
+        <div class="sc-tagline">Solid analytics and feedback. Weaker on Booking (no packages, no payment options) and loyalty. Adyen-native.</div>
+      </div>
+      <div class="score-card agilysys">
+        <div class="sc-bar"></div>
+        <div class="sc-vendor">Agilysys</div>
+        <div class="sc-score">1,755 <span class="sc-max">pts</span></div>
+        <div><span class="sc-rank">1st place</span></div>
+        <div class="sc-tagline">Dominant via add-on modules (Loyalty, Eatec Inventory, Digital Marketing, Analyze). Separate systems, higher TCO.</div>
+      </div>
+    </div>
+
+    <!-- Overall bar chart -->
+    <div class="chart-box" style="margin-bottom:24px">
+      <div class="chart-title">Overall weighted score comparison</div>
+      <div class="chart-note">Higher = more requirements met. Agilysys advantage driven by optional add-on modules.</div>
+      <div class="chart-wrap">
+        <canvas id="overallChart"></canvas>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Key takeaway</div>
+      <div class="insight-text">
+        <strong>Trybe leads on core scheduling and POS</strong> — areas that matter most for day-to-day spa operations. Its gap vs Agilysys (226 pts) is largely attributable to Agilysys's modular add-ons: Loyalty &amp; Promotions, Eatec Inventory, Digital Marketing, and Analyze BI. These carry separate licence costs. For hotels evaluating <strong>total cost of ownership</strong>, Trybe's integrated approach may be more competitive than the headline score suggests. Premier finishes last despite being the existing incumbent at some UK properties.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION ANALYSIS ── -->
+  <div class="section">
+    <div class="section-title">Category-by-category analysis</div>
+    <div class="section-subtitle">Relative performance across the five scored sections of the RFP</div>
+
+    <div class="chart-pair">
+      <div class="chart-box">
+        <div class="chart-title">Booking &amp; Scheduling</div>
+        <div class="chart-note">Trybe leads. B4T weakest (no packages, no payment options, no waitlist).</div>
+        <div class="chart-wrap"><canvas id="bookingChart"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Point of Sale (POS)</div>
+        <div class="chart-note">Trybe and Agilysys tied top. Premier weak (missing pre-auth, loyalty, gift vouchers).</div>
+        <div class="chart-wrap"><canvas id="posChart"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-pair">
+      <div class="chart-box">
+        <div class="chart-title">CRM &amp; Guest Profiles</div>
+        <div class="chart-note">Trybe's biggest gap: no feedback automation, no PMS import, no loyalty tracking.</div>
+        <div class="chart-wrap"><canvas id="crmChart"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Reporting &amp; Analytics</div>
+        <div class="chart-note">Agilysys dominant via Analyze module. B4T strong. Trybe and Premier both lack report builders.</div>
+        <div class="chart-wrap"><canvas id="reportingChart"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-box" style="margin-bottom:24px">
+      <div class="chart-title">Inventory Management</div>
+      <div class="chart-note">Agilysys dominates via Eatec module. Premier surprisingly strong on inventory. B4T and Trybe comparable.</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="inventoryChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ── REQUIREMENTS GAP MATRIX ── -->
+  <div class="section">
+    <div class="section-title">Requirements gap matrix</div>
+    <div class="section-subtitle">Key requirements where vendors differ — filter by section to focus the analysis</div>
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterSection('all')">All sections</button>
+      <button class="filter-btn" onclick="filterSection('booking')">Booking &amp; Scheduling</button>
+      <button class="filter-btn" onclick="filterSection('pos')">POS</button>
+      <button class="filter-btn" onclick="filterSection('crm')">CRM</button>
+      <button class="filter-btn" onclick="filterSection('inventory')">Inventory</button>
+      <button class="filter-btn" onclick="filterSection('reporting')">Reporting</button>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#12B76A"></div> Yes / Fully met</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F79009"></div> Partial / roadmap</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F04438"></div> No / Gap</div>
+    </div>
+
+    <div id="gapContainer"></div>
+  </div>
+
+  <!-- ── INTEGRATION REQUIREMENTS ── -->
+  <div class="section">
+    <div class="section-title">IT &amp; integration requirements</div>
+    <div class="section-subtitle">Technology stack requirements specified in the Grove/LFH RFP — applicable to any winning spa system</div>
+
+    <table class="it-table">
+      <thead>
+        <tr>
+          <th style="width:70px">#</th>
+          <th style="width:80px">Priority</th>
+          <th style="width:90px">Function</th>
+          <th>Requirement</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="req-id">IT001</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-app">App</span></td><td><strong>Ireckonu middleware</strong></td><td style="font-size:.8rem">Full compatibility with Ireckonu CRM/middleware platform. Trybe has committed to building this integration if group commits.</td></tr>
+        <tr><td class="req-id">IT002</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-app">App</span></td><td><strong>DataVision integration</strong></td><td style="font-size:.8rem">Daily data export to DataVision reporting system.</td></tr>
+        <tr><td class="req-id">IT003</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-app">App</span></td><td><strong>Online package booking</strong></td><td style="font-size:.8rem">Guests must be able to book multi-component spa packages online. <strong>B4T fails this today</strong> (roadmap). Trybe and Agilysys meet it.</td></tr>
+        <tr><td class="req-id">IT004</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-app">App</span></td><td><strong>Opera OXI integration</strong></td><td style="font-size:.8rem">Compatibility with OXI (current), with OHIP on roadmap within 6 months. B4T has OHIP integration (Premier uses OHIP already).</td></tr>
+        <tr><td class="req-id">IT005</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-payment">Payment</span></td><td><strong>Room charge posting</strong></td><td style="font-size:.8rem">Post charges directly to Opera hotel reservations.</td></tr>
+        <tr><td class="req-id">IT006</td><td><span class="it-tag it-should">Should</span></td><td><span class="it-function it-app">App</span></td><td><strong>Two-way Opera interface</strong></td><td style="font-size:.8rem">Link hotel reservations to spa bookings bidirectionally.</td></tr>
+        <tr><td class="req-id">IT007</td><td><span class="it-tag it-should">Should</span></td><td><span class="it-function it-app">App</span></td><td><strong>Integration buffer / auto-heal</strong></td><td style="font-size:.8rem">Resilience: if integration goes down, system auto-heals without data loss.</td></tr>
+        <tr><td class="req-id">IT008</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-payment">Payment</span></td><td><strong>Adyen direct integration</strong></td><td style="font-size:.8rem">Native Adyen integration within the hotel's own Adyen environment. Trybe supports Adyen (not PayPal). B4T is Adyen-native.</td></tr>
+        <tr><td class="req-id">IT009</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-finance">Finance</span></td><td><strong>Transaction postings to reservations</strong></td><td style="font-size:.8rem">All spa revenue posted to corresponding Opera reservation in real-time.</td></tr>
+        <tr><td class="req-id">IT010</td><td><span class="it-tag it-should">Should</span></td><td><span class="it-function it-finance">Finance</span></td><td><strong>Deposit reconciliation via Opera</strong></td><td style="font-size:.8rem">Deposits reconciled through Opera integration.</td></tr>
+        <tr><td class="req-id">IT011</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-finance">Finance</span></td><td><strong>Deposit reconciliation reports</strong></td><td style="font-size:.8rem">Dedicated report for deposit payment reconciliation. Trybe and B4T both meet this; Premier does not.</td></tr>
+        <tr><td class="req-id">IT012</td><td><span class="it-tag it-must">Must</span></td><td><span class="it-function it-finance">Finance</span></td><td><strong>Daily payment/revenue reconciliation</strong></td><td style="font-size:.8rem">End-of-day report: total payments taken vs revenue recognised.</td></tr>
+        <tr><td class="req-id">IT013</td><td><span class="it-tag it-should">Should</span></td><td><span class="it-function it-app">App</span></td><td><strong>RotaGeek integration</strong></td><td style="font-size:.8rem">Staff rota integration with RotaGeek scheduling platform. Not mentioned by any vendor.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight" style="margin-top:20px">
+      <div class="insight-label">Integration alert — Profitroom relevance</div>
+      <div class="insight-text">
+        The Grove/LFH RFP requires <strong>Opera OXI/OHIP integration</strong> (IT004–IT006, IT009) — the same PMS stack used by many UK 4–5 star properties. Any hotel that selects B4T or Agilysys will also require their <strong>booking engine</strong> to integrate with Opera. This is a direct Profitroom opportunity: Profitroom's Opera-certified BE can be positioned as the preferred online booking layer regardless of which spa system wins. Hotels currently on Guestline BE (9 of 32 in pipeline) that move spa systems may also reconsider their BE at the same time.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TRYBE COMPETITIVE POSITION ── -->
+  <div class="section">
+    <div class="section-title">Trybe — detailed competitive position</div>
+    <div class="section-subtitle">Where Trybe leads, where it trails, and the Ireckonu bridge strategy</div>
+
+    <div class="chart-pair">
+      <div class="chart-box">
+        <div class="chart-title">Trybe key strengths (vs all competitors)</div>
+        <div class="chart-note">Requirements where Trybe meets the spec when competitors do not</div>
+        <div style="margin-top:12px">
+          <div id="trybe-strengths"></div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Trybe key gaps (vs B4T or Agilysys)</div>
+        <div class="chart-note">Requirements competitors meet that Trybe currently does not</div>
+        <div style="margin-top:12px">
+          <div id="trybe-gaps"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOTEL PROSPECT ALIGNMENT ── -->
+  <div class="section">
+    <div class="section-title">UK spa hotel prospect alignment</div>
+    <div class="section-subtitle">Current spa system by hotel — based on CRM data and Profitroom pipeline (32 hotels)</div>
+
+    <div class="prospect-grid">
+      <div class="prospect-card">
+        <div class="prospect-card-header trybe-header">On Trybe (5 hotels)</div>
+        <div class="hotel-row"><div><div class="hotel-name">Hoar Cross Hall</div><div class="hotel-note">Won · Guestline PMS · Trybe spa</div></div></div>
+        <div class="hotel-row"><div><div class="hotel-name">Another Trybe Hotel</div><div class="hotel-note">CRM data incomplete — verify in HubSpot</div></div></div>
+        <div class="hotel-row"><div><div class="hotel-name">+ 3 others</div><div class="hotel-note">Full list in uk_spa_tech_stack.html</div></div></div>
+        <div style="margin-top:14px;font-size:.8rem;color:var(--muted);padding:10px;background:var(--trybe-light);border-radius:8px">
+          <strong style="color:var(--trybe)">Opportunity:</strong> These hotels already use Trybe. Profitroom BE integration story is straightforward. Position on BE migration off Guestline.
+        </div>
+      </div>
+      <div class="prospect-card">
+        <div class="prospect-card-header b4t-header">On Book4Time (implied)</div>
+        <div class="hotel-row"><div><div class="hotel-name">The Grove / LFH Group</div><div class="hotel-note">Open pipeline · RFP in progress · may choose B4T</div></div></div>
+        <div class="hotel-row"><div><div class="hotel-name">Other 5-star urban hotels</div><div class="hotel-note">B4T common in luxury urban segment</div></div></div>
+        <div style="margin-top:14px;font-size:.8rem;color:var(--muted);padding:10px;background:var(--b4t-light);border-radius:8px">
+          <strong style="color:var(--b4t)">Opportunity:</strong> B4T's Adyen-native payment and Opera OHIP integration are strong. If a hotel picks B4T, ensure Profitroom BE is positioned as the online layer with direct Adyen and Opera connectivity.
+        </div>
+      </div>
+      <div class="prospect-card">
+        <div class="prospect-card-header" style="color:var(--b4t)">On Journey / Belliata (2+1)</div>
+        <div class="hotel-row"><div><div class="hotel-name">Ragdale Hall</div><div class="hotel-note">Won · On Journey spa system</div></div></div>
+        <div class="hotel-row"><div><div class="hotel-name">Matfen Hall</div><div class="hotel-note">Won · On Journey spa system</div></div></div>
+        <div class="hotel-row"><div><div class="hotel-name">Hoar Cross Hall</div><div class="hotel-note">Won · On Belliata spa system</div></div></div>
+        <div style="margin-top:14px;font-size:.8rem;color:var(--muted);padding:10px;background:rgba(224,90,0,0.07);border-radius:8px">
+          <strong style="color:#C05000">Note:</strong> Journey and Belliata are smaller vendors not included in this RFP matrix. These hotels may be open to migration — monitor for Trybe or B4T conversations.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STRATEGIC SUMMARY ── -->
+  <div class="section">
+    <div class="section-title">Strategic summary for Profitroom</div>
+    <div class="section-subtitle">How spa system vendor selection impacts Profitroom's UK pipeline</div>
+
+    <div class="chart-box">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div style="font-weight:700;font-size:.85rem;color:var(--royal);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--surface)">If hotel selects Trybe</div>
+          <div style="font-size:.83rem;line-height:1.7;color:var(--ink)">
+            Profitroom BE is a natural companion — both are UK-centric, integration story is proven. Ireckonu middleware bridges CRM gaps. <strong>Pitch angle:</strong> Profitroom + Trybe + Ireckonu = fully connected guest journey without the Agilysys module complexity.
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:.85rem;color:var(--b4t);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--surface)">If hotel selects Book4Time</div>
+          <div style="font-size:.83rem;line-height:1.7;color:var(--ink)">
+            B4T's Data API enables external reporting. Profitroom BE must demonstrate Adyen and Opera OHIP integration. <strong>Pitch angle:</strong> Profitroom handles the online booking layer (rooms + packages) while B4T handles in-spa treatment scheduling.
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:.85rem;color:var(--agilysys);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--surface)">If hotel selects Agilysys</div>
+          <div style="font-size:.83rem;line-height:1.7;color:var(--ink)">
+            Agilysys has its own booking module — risk of displacement. However Agilysys's online BE is not their core strength. <strong>Pitch angle:</strong> Profitroom's direct booking conversion rates and revenue management tools outperform the Agilysys booking widget.
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:.85rem;color:var(--premier);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--surface)">If hotel selects Premier</div>
+          <div style="font-size:.83rem;line-height:1.7;color:var(--ink)">
+            Premier is the weakest system — hotels selecting Premier are often cost-led. These may not be prime Profitroom targets in short term. <strong>Monitor</strong> for dissatisfaction and future re-RFP.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <svg class="footer-mark" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 0L200 57.5V172.5L100 230L0 172.5V57.5L100 0Z" fill="white"/>
+  </svg>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="profitroom-logo-white.png" alt="Profitroom">
+    </div>
+    <div class="footer-meta">
+      <strong>UK Spa Systems — Competitive Intelligence</strong>
+      Source: Grove/LFH Spa RFP matrix · 146 requirements · Patryk Luszcz · May 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const VENDORS = ['Trybe','Premier','Book4Time','Agilysys'];
+const COLORS  = ['#000066','#0033CC','#E05A00','#7B2FBE'];
+const COLORS_A= ['rgba(0,0,102,0.85)','rgba(0,51,204,0.85)','rgba(224,90,0,0.85)','rgba(123,47,190,0.85)'];
+
+// Requirements gap data
+const REQUIREMENTS = [
+  // Booking & Scheduling
+  {id:'R0003',sec:'booking',name:'Online Package Booking',desc:'Book full spa packages with multiple components online',priority:'Must',T:'Y',P:'Y',B:'N',A:'Y'},
+  {id:'R0004',sec:'booking',name:'Voucher & Membership Integration',desc:'Online voucher purchases integrated with booking',priority:'Must',T:'Y',P:'N',B:'Y',A:'Y'},
+  {id:'R0005',sec:'booking',name:'Payment Options (online)',desc:'Credit card, Adyen, vouchers online; no PayPal for Trybe',priority:'Must',T:'Y',P:'Y',B:'N',A:'Y'},
+  {id:'R0010',sec:'booking',name:'App Integration',desc:'Dedicated or browser-native mobile spa booking app',priority:'Must',T:'Y',P:'N',B:'Y',A:'Y'},
+  {id:'R0011',sec:'booking',name:'Push Notifications',desc:'Mobile push reminders for appointments and offers',priority:'Should',T:'N',P:'N',B:'N',A:'Y'},
+  {id:'R0016',sec:'booking',name:'Batch Rescheduling',desc:'Reschedule all appointments for an unavailable therapist at once',priority:'Should',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0022',sec:'booking',name:'Age Restrictions',desc:'System-enforced age restrictions on specific treatments',priority:'Should',T:'N',P:'Y',B:'Y',A:'Y'},
+  {id:'R0025',sec:'booking',name:'Staff Hour Limits',desc:'Limit staff hours per week on specific treatment types',priority:'Must',T:'Y',P:'Y',B:'N',A:'Y'},
+  {id:'R0026',sec:'booking',name:'Automated Waitlist',desc:'Auto-add guests when slot unavailable; notify on opening',priority:'Should',T:'Y',P:'Y',B:'N',A:'Y'},
+  {id:'R0029',sec:'booking',name:'Customisable Reminder Frequency',desc:'Set reminder intervals per treatment type or guest preference',priority:'Must',T:'Y',P:'N',B:'N',A:'Y'},
+  {id:'R0036',sec:'booking',name:'Consultation Form Analytics',desc:'Analytics on form completion rates and health data insights',priority:'Should',T:'N',P:'N',B:'N',A:'N'},
+  // POS
+  {id:'R0040',sec:'pos',name:'Pre-Authorisation',desc:'Pre-auth of payments, especially for room charges',priority:'Must',T:'Y',P:'N',B:'N',A:'Y'},
+  {id:'R0042',sec:'pos',name:'Gift Voucher POS Sales',desc:'Sale, redemption and tracking of gift vouchers in POS',priority:'Should',T:'Y',P:'N',B:'Y',A:'Y'},
+  {id:'R0045',sec:'pos',name:'Voucher Expiry Notifications',desc:'Automated alerts when vouchers near expiry',priority:'Should',T:'~',P:'N',B:'~',A:'Y'},
+  {id:'R0048',sec:'pos',name:'Loyalty / Membership Integration',desc:'Accumulate points, redeem rewards, auto-apply membership discounts',priority:'Must',T:'~',P:'N',B:'N',A:'Y'},
+  {id:'R0052',sec:'pos',name:'Digital Receipts (email/SMS)',desc:'Send digital receipts via email or SMS with VAT breakdown',priority:'Must',T:'Y',P:'N',B:'Y',A:'Y'},
+  {id:'R0057',sec:'pos',name:'Real-Time Sales Dashboard',desc:'Live display of total revenue, avg transaction, peak times',priority:'Should',T:'Y',P:'N',B:'Y',A:'Y'},
+  // CRM
+  {id:'R0061',sec:'crm',name:'PMS Profile Import',desc:'Import guest profiles directly from Opera PMS into spa system',priority:'Must',T:'N',P:'Y',B:'Y',A:'Y'},
+  {id:'R0066',sec:'crm',name:'Automated Profile Enrichment',desc:'Auto-update profiles from feedback, complaints, interactions',priority:'Should',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0070',sec:'crm',name:'Personalised Offers (targeted)',desc:'Targeted campaigns: birthday discounts, loyalty rewards',priority:'Should',T:'N',P:'Y',B:'N',A:'Y'},
+  {id:'R0073',sec:'crm',name:'Loyalty Programme Integration',desc:'Integrate with Playmore or external loyalty system',priority:'Must',T:'~',P:'N',B:'N',A:'Y'},
+  {id:'R0074',sec:'crm',name:'Feedback Collection',desc:'Post-visit surveys via multiple channels',priority:'Must',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0075',sec:'crm',name:'Automated Feedback Requests',desc:'Auto-send post-visit feedback requests with custom templates',priority:'Must',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0077',sec:'crm',name:'Sentiment Analysis',desc:'Pattern recognition in feedback; promoter/detractor scoring',priority:'Should',T:'N',P:'N',B:'Y',A:'N'},
+  {id:'R0078',sec:'crm',name:'Feedback in Guest Profile',desc:'Guest feedback stored and visible in profile for future visits',priority:'Must',T:'~',P:'N',B:'Y',A:'N'},
+  {id:'R0082',sec:'crm',name:'Loyalty / Membership Tracking Reports',desc:'Programme performance: retention rates, redemption patterns',priority:'Must',T:'N',P:'Y',B:'Y',A:'Y'},
+  // Inventory
+  {id:'R0085',sec:'inventory',name:'Product Usage Reports',desc:'Usage reports by service, department, staff member',priority:'Should',T:'N',P:'Y',B:'N',A:'Y'},
+  {id:'R0089',sec:'inventory',name:'Automated Reordering',desc:'Auto-reorder when stock hits threshold',priority:'Should',T:'N',P:'Y',B:'N',A:'Y'},
+  {id:'R0091',sec:'inventory',name:'Stock Forecasting',desc:'Forecast stock needs from historical usage and upcoming bookings',priority:'Should',T:'N',P:'N',B:'N',A:'Y'},
+  {id:'R0100',sec:'inventory',name:'Barcode/QR Scanning',desc:'Barcode scanning for stock intake, transfers, usage',priority:'Must',T:'N',P:'Y',B:'Y',A:'Y'},
+  {id:'R0103',sec:'inventory',name:'Waste Tracking',desc:'Track and report product waste for consumables',priority:'Should',T:'Y',P:'Y',B:'N',A:'Y'},
+  // Reporting
+  {id:'R0113',sec:'reporting',name:'Service Usage by Hour',desc:'Track peak usage times by hour of day (not just day/date)',priority:'Must',T:'N',P:'Y',B:'Y',A:'Y'},
+  {id:'R0115',sec:'reporting',name:'Waitlist & Walk-In Reports',desc:'Report on waitlist effectiveness and walk-in volume',priority:'Should',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0120',sec:'reporting',name:'Revenue Forecasting',desc:'Forecast future revenue from booking trends and seasonality',priority:'Must',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0125',sec:'reporting',name:'Deposit Payment Notifications',desc:'Auto-notifications for deposit due, reminders, receipts',priority:'Should',T:'N',P:'N',B:'N',A:'Y'},
+  {id:'R0132',sec:'reporting',name:'Report Builder',desc:'User-friendly drag-and-drop custom report creation',priority:'Must',T:'N',P:'N',B:'N',A:'Y'},
+  {id:'R0134',sec:'reporting',name:'Scheduled Reports',desc:'Auto-deliver reports by email on daily/weekly/monthly schedule',priority:'Must',T:'N',P:'Y',B:'Y',A:'Y'},
+  {id:'R0136',sec:'reporting',name:'Graphical Visualisations',desc:'Charts and graphs in custom reports',priority:'Could',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0137',sec:'reporting',name:'Live Data Dashboards',desc:'Real-time interactive dashboard for operational metrics',priority:'Should',T:'Y',P:'N',B:'Y',A:'Y'},
+  {id:'R0138',sec:'reporting',name:'Customisable Dashboards',desc:'Personalise dashboard KPIs per user role',priority:'Should',T:'N',P:'N',B:'Y',A:'Y'},
+  {id:'R0139',sec:'reporting',name:'Mobile Dashboard Access',desc:'Dashboards accessible from mobile device for off-site managers',priority:'Should',T:'N',P:'N',B:'Y',A:'Y'},
+];
+
+// Section scores (computed from requirement-level data in RFP)
+const SECTION_DATA = {
+  booking:   {Trybe:243, Premier:218, B4T:198, Agilysys:261, max:280},
+  pos:       {Trybe:185, Premier:140, B4T:165, Agilysys:185, max:185},
+  crm:       {Trybe:53,  Premier:68,  B4T:109, Agilysys:116, max:130},
+  inventory: {Trybe:113, Premier:138, B4T:117, Agilysys:158, max:165},
+  reporting: {Trybe:136, Premier:151, B4T:185, Agilysys:199, max:210},
+};
+
+// ── CHART HELPERS ──────────────────────────────────────────────────────
+Chart.defaults.font.family = "'Biennale', system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+
+function hBar(id, data, labels){
+  const ctx = document.getElementById(id);
+  new Chart(ctx,{
+    type:'bar',
+    data:{labels:VENDORS, datasets:[{
+      data,backgroundColor:COLORS_A,borderRadius:6,borderSkipped:false
+    }]},
+    options:{
+      indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+' pts'}}},
+      scales:{
+        x:{grid:{color:'rgba(0,0,102,0.06)'},border:{display:false},ticks:{color:'#5A5A7A'}},
+        y:{grid:{display:false},ticks:{color:'#0A0A1A',font:{weight:'600'}}}
+      }
+    }
+  });
+}
+
+function vBar(id, data, maxVal){
+  const ctx = document.getElementById(id);
+  const pct = data.map(v => Math.round(v/maxVal*100));
+  new Chart(ctx,{
+    type:'bar',
+    data:{labels:VENDORS, datasets:[{
+      data:pct,backgroundColor:COLORS_A,borderRadius:6,borderSkipped:false
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+'% of max'}}},
+      scales:{
+        y:{max:105,grid:{color:'rgba(0,0,102,0.06)'},border:{display:false},
+           ticks:{color:'#5A5A7A',callback:v=>v+'%'}},
+        x:{grid:{display:false},ticks:{color:'#0A0A1A',font:{weight:'600'},maxRotation:0}}
+      }
+    }
+  });
+}
+
+// ── RENDER CHARTS ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  // Overall
+  hBar('overallChart',[1529,1500,1521,1755]);
+
+  // Section charts
+  const s = SECTION_DATA;
+  vBar('bookingChart',   [s.booking.Trybe,  s.booking.Premier,  s.booking.B4T,  s.booking.Agilysys],  s.booking.max);
+  vBar('posChart',       [s.pos.Trybe,       s.pos.Premier,      s.pos.B4T,      s.pos.Agilysys],       s.pos.max);
+  vBar('crmChart',       [s.crm.Trybe,       s.crm.Premier,      s.crm.B4T,      s.crm.Agilysys],       s.crm.max);
+  vBar('reportingChart', [s.reporting.Trybe, s.reporting.Premier,s.reporting.B4T,s.reporting.Agilysys], s.reporting.max);
+  vBar('inventoryChart', [s.inventory.Trybe, s.inventory.Premier,s.inventory.B4T,s.inventory.Agilysys], s.inventory.max);
+
+  // Strengths and gaps
+  renderStrengthsGaps();
+
+  // Gap matrix
+  renderGap('all');
+});
+
+function renderStrengthsGaps(){
+  const strengths = [
+    {id:'R0029', name:'Customisable Reminder Frequency', note:'Only Trybe and Agilysys — Premier and B4T both fail this Must req'},
+    {id:'R0040', name:'Payment Pre-Authorisation', note:'Only Trybe and Agilysys — Premier and B4T fail'},
+    {id:'R0007', name:'Multi-Language Support', note:'EN/FR/SV/NO/DA/FI — Premier has English only'},
+    {id:'R0025', name:'Staff Hour Limits per Task', note:'B4T does not support this — high-priority B4T dev item'},
+    {id:'R0026', name:'Automated Waitlist', note:'B4T has no waitlist at all — Trybe and Premier do'},
+    {id:'R0042', name:'Gift Voucher POS Sales', note:'Premier cannot sell or track gift vouchers via POS'},
+    {id:'R0057', name:'Real-Time Sales Dashboard', note:'Live dashboards unavailable in Premier'},
+  ];
+  const gaps = [
+    {id:'R0061', name:'PMS Profile Import', note:'Opera profile import: B4T and Premier and Agilysys all Yes — Trybe No'},
+    {id:'R0074', name:'Feedback Collection (native)', note:'B4T and Agilysys collect feedback natively — Trybe needs 3rd-party link'},
+    {id:'R0075', name:'Automated Feedback Requests', note:'B4T and Agilysys auto-send survey emails — Trybe cannot'},
+    {id:'R0082', name:'Loyalty/Membership Reporting', note:'Premier, B4T and Agilysys all report on loyalty — Trybe does not'},
+    {id:'R0016', name:'Batch Rescheduling', note:'B4T substitute therapist feature; Agilysys supports it — Trybe does not'},
+    {id:'R0113', name:'Service Usage by Hour of Day', note:'All three competitors meet this Must req — Trybe does not'},
+    {id:'R0120', name:'Revenue Forecasting', note:'B4T and Agilysys both meet this Must req — Trybe does not'},
+    {id:'R0132', name:'Report Builder', note:'Only Agilysys has a report builder — all others lack it'},
+    {id:'R0134', name:'Scheduled Reports', note:'Premier, B4T and Agilysys auto-deliver reports — Trybe only does EOD'},
+  ];
+
+  function makeList(items, container, isGap){
+    const wrap = document.getElementById(container);
+    items.forEach(({id,name,note})=>{
+      const row = document.createElement('div');
+      row.style.cssText='display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--surface)';
+      const icon = document.createElement('div');
+      icon.style.cssText='flex-shrink:0;margin-top:1px';
+      icon.innerHTML = isGap
+        ? '<div style="width:20px;height:20px;border-radius:50%;background:#FEE4E2;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#F04438">✕</div>'
+        : '<div style="width:20px;height:20px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#12B76A">✓</div>';
+      const text = document.createElement('div');
+      text.innerHTML = `<div style="font-weight:600;font-size:.83rem;color:var(--ink)">${name}</div><div style="font-size:.75rem;color:var(--muted);margin-top:2px">${note}</div>`;
+      row.appendChild(icon);
+      row.appendChild(text);
+      wrap.appendChild(row);
+    });
+  }
+  makeList(strengths,'trybe-strengths',false);
+  makeList(gaps,'trybe-gaps',true);
+}
+
+// ── GAP MATRIX ──────────────────────────────────────────────────────────
+const SECTION_LABELS = {
+  booking:'Booking & Scheduling',pos:'Point of Sale',
+  crm:'CRM & Guest Profiles',inventory:'Inventory Management',reporting:'Reporting & Analytics'
+};
+
+function badge(val){
+  if(val==='Y') return '<span class="badge-yes">✓</span>';
+  if(val==='N') return '<span class="badge-no">✕</span>';
+  return '<span class="badge-partial">~</span>';
+}
+function priorityBadge(p){
+  const cls = p==='Must'?'priority-must':p==='Should'?'priority-should':'priority-could';
+  return `<span class="req-priority ${cls}">${p}</span>`;
+}
+
+let currentSection = 'all';
+function filterSection(sec){
+  currentSection = sec;
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    const oc = b.getAttribute('onclick')||'';
+    b.classList.toggle('active', oc.includes("'"+sec+"'"));
+  });
+  renderGap(sec);
+}
+window.filterSection = filterSection;
+
+function renderGap(sec){
+  const container = document.getElementById('gapContainer');
+  container.innerHTML = '';
+
+  const sections = sec==='all'
+    ? ['booking','pos','crm','inventory','reporting']
+    : [sec];
+
+  sections.forEach(s=>{
+    const reqs = REQUIREMENTS.filter(r=>r.sec===s);
+    if(!reqs.length) return;
+
+    const div = document.createElement('div');
+    div.className = 'gap-section';
+
+    div.innerHTML = `<div class="gap-section-title">${SECTION_LABELS[s]}</div>`;
+
+    const table = document.createElement('table');
+    table.className = 'gap-table';
+    table.innerHTML = `<thead><tr>
+      <th style="width:70px">ID</th>
+      <th style="width:80px">Priority</th>
+      <th>Requirement</th>
+      <th class="vendor" style="background:rgba(0,0,102,0.95)">Trybe</th>
+      <th class="vendor" style="background:rgba(0,51,204,0.95)">Premier</th>
+      <th class="vendor" style="background:rgba(224,90,0,0.95)">B4T</th>
+      <th class="vendor" style="background:rgba(123,47,190,0.95)">Agilysys</th>
+    </tr></thead>`;
+
+    const tbody = document.createElement('tbody');
+    reqs.forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="req-id">${r.id}</td>
+        <td>${priorityBadge(r.priority)}</td>
+        <td><div class="req-name">${r.name}</div><div style="font-size:.75rem;color:var(--muted);margin-top:2px">${r.desc}</div></td>
+        <td class="vendor-cell">${badge(r.T)}</td>
+        <td class="vendor-cell">${badge(r.P)}</td>
+        <td class="vendor-cell">${badge(r.B)}</td>
+        <td class="vendor-cell">${badge(r.A)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    div.appendChild(table);
+    container.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
